@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Search Engine - Inverted Index</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🔍 SearchEngine</h1>
+                <p class="tagline">Fast, efficient document search using inverted indexing</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section card">
+                <h2>📤 Upload Documents</h2>
+                <p class="section-desc">Upload multiple .txt files to build the search index</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Drag & drop files here</h3>
+                    <p>or click to select files</p>
+                    <input type="file" id="fileInput" multiple accept=".txt" hidden>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="uploadBtn">Select Files</button>
+                    <button class="btn btn-secondary" id="clearBtn">Clear All Documents</button>
+                </div>
+
+                <div id="uploadStatus" class="upload-status"></div>
+            </section>
+
+            <div class="content-wrapper">
+                <!-- Left Column: Search & Results -->
+                <div class="left-column">
+                    <!-- Search Section -->
+                    <section class="search-section card">
+                        <h2>🔎 Search</h2>
+                        <div class="search-input-wrapper">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                class="search-input" 
+                                placeholder="Enter keywords (e.g., 'artificial intelligence')"
+                            >
+                            <button class="btn btn-search" id="searchBtn">Search</button>
+                        </div>
+                        <p class="search-hint">Use multiple words for AND search (all words must be present)</p>
+                    </section>
+
+                    <!-- Results Section -->
+                    <section class="results-section card">
+                        <h2>📊 Results</h2>
+                        <div id="resultStats" class="result-stats"></div>
+                        <div id="searchResults" class="search-results">
+                            <p class="empty-state">No search yet. Upload documents and search to see results here.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column: Documents List -->
+                <aside class="right-column">
+                    <section class="documents-section card">
+                        <h2>📄 Uploaded Documents</h2>
+                        <div id="documentsList" class="documents-list">
+                            <p class="empty-state">No documents uploaded yet.</p>
+                        </div>
+                    </section>
+
+                    <!-- Index Stats -->
+                    <section class="stats-section card">
+                        <h2>📈 Index Statistics</h2>
+                        <div class="stat-item">
+                            <span class="stat-label">Documents:</span>
+                            <span class="stat-value" id="statDocs">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Words:</span>
+                            <span class="stat-value" id="statWords">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Unique Words:</span>
+                            <span class="stat-value" id="statUnique">0</span>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with HTML, CSS, and JavaScript | Data Structures: Inverted Index Implementation</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
